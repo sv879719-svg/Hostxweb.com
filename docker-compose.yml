@@ -1,0 +1,11 @@
+services:
+  app:
+    build: ./backend
+    restart: always
+    env_file: ./backend/.env
+    ports: ["5000:5000"]
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/uploads:/app/uploads
+      - ./backend/deployments:/app/deployments
+      - ./backend/logs:/app/logs
